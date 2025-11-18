@@ -41,6 +41,9 @@ function gccx() {
 		elif [[ "$arg" == "-p" ]]; then
 			persist=true
 			continue
+		elif [[ "$arg" == "-mlx" ]]; then
+			flags+=(-lXext -lX11 -lm -lz)
+			continue
 		elif [[ "$arg" == "-fsan" ]]; then
 			flags+=("-fsanitize=address" "-g3")
 			continue
